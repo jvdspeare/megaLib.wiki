@@ -15,7 +15,7 @@ prod = boolean | environment | true = https://api.megaport.com, false = https://
 ```
 
 ### Response
-When a valid token is used the status code will be 200. If the token is invalid the status code will be 401.
+When a valid token is submitted the status code will be equal to 200.
 
 ### Example
 ```python
