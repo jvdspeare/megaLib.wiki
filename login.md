@@ -16,6 +16,14 @@ tfa = integer | two-factor authentication
 prod = boolean | environment | true = https://api.megaport.com, false = https://api-staging.megaport.com
 ```
 
+### Response
+```
+login.token
+```
+```
+xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+```
+
 ### Example
 ```python
 import megalib
