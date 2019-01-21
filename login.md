@@ -1,0 +1,23 @@
+### login
+
+Log in to obtain a token.
+
+Usage
+```python
+import megalib
+x = megalib.login(user, pasw, tfa, prod)
+```
+
+Arguments
+```
+user = string | username
+pasw = string | password
+tfa = integer | two-factor authentication
+prod = boolean | environment | true = https://api.megaport.com, false = https://api-staging.megaport.com
+```
+
+Example
+```python
+import megalib
+x = megalib.login('user@example.com', '''password''', tfa=123456, prod=False)
+```
