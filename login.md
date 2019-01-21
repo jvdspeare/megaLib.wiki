@@ -27,7 +27,7 @@ print(x[0].status_code)
 print(x[1])
 ```
 
-output
+Output
 
 ```python
 200
