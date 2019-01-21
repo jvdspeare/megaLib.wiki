@@ -1,6 +1,6 @@
 ## login
 
-Log in to obtain a token.
+Log in with user credentials to obtain a token.
 
 ### Usage
 ```python
