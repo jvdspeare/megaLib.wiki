@@ -23,7 +23,9 @@ import megalib
 x = login_token('xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx', False)
 print(x.status_code)
 ```
-output
+
+Output
+
 ```python
 200
 ```
