@@ -26,7 +26,7 @@ x = megalib.login('user@example.com', '''password''', tfa=123456, prod=False)
 print(x[0].status_code)
 print(x[1])
 ```
-***
+``output``
 ```python
 200
 {'X-Auth-Token': 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx', 'Content-Type': 'application/json'}
