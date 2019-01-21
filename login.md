@@ -22,7 +22,7 @@ A successful login will return a tuple containing two objects. Object 0 contains
 ### Example
 ```python
 import megalib
-x = megalib.login('user@example.com', '''password''', tfa=123456, prod=False)
+x = megalib.login('user@example.com', '''password''', 123456, False)
 print(x[0].status_code)
 print(x[1])
 ```
