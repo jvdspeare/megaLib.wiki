@@ -9,13 +9,13 @@ x = megalib.login(user, pasw, tfa, prod)
 ```
 
 ### Arguments
-**user** (required) ```string``` username
+**user** (required) ```string``` Username
 
-**pasw** (required) ```string``` password
+**pasw** (required) ```string``` Password
 
-**tfa**```integer``` two-factor authentication
+**tfa**```integer``` Two-Factor Authentication
 
-**prod** ```boolean``` environment, true = https://api.megaport.com, false = https://api-staging.megaport.com
+**prod** ```boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
 
 ### Response
 A successful login will return a tuple containing three objects. Object 0 contains Object 1 contains all information created by the requests function. Object 2 contains the header which can be used for authenticating subsequent API calls.
