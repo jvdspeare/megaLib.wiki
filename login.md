@@ -27,6 +27,7 @@ A successful login will return a tuple containing three objects. Object 0 contai
 ```x[2]``` ```string``` Header containing token
 
 ### Example
+[source](https://github.com/jvdspeare/megaLib/blob/master/examples/login.py)
 ```python
 import megalib
 x = megalib.login(input('username'), input('password'), input('tfa'), False)
