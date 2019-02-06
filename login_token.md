@@ -1,6 +1,6 @@
 ## login_token
 
-Use the login_token function to verify a token is valid.
+Authenticate an existing Token; a Token is required for virtually every call.
 
 ### Usage
 ```python
@@ -9,27 +9,37 @@ x = megalib.login_token(token, prod)
 ```
 
 ### Arguments
-```
-token = string | token
-prod = boolean | environment | true = https://api.megaport.com, false = https://api-staging.megaport.com
-```
+**token** (required) ```string``` Token
+
+**prod** ```boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
 
 ### Response
-When a valid token is submitted the status code will be equal to 200.
+A successful login will return a tuple containing two objects. Object 0 contains the HTTP response status code. Object 1 contains all information created by the requests function.
+
+```x[0]``` ```integer``` HTTPS response status code
+
+```x[1]``` ```integer``` HTTPS response status code
 
 ### Example
+[source](https://github.com/jvdspeare/megaLib/blob/master/examples/login_token.py)
 ```python
 import megalib
-x = login_token('xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx', False)
-print(x.status_code)
+x = megalib.login_token(input('token'), False)
+print(x[0], x[1])
 ```
 
-Output
+**Output**
 
+Success
 ```python
-200
+200 <Response [200]>
+```
+
+Error
+```python
+401 <Response [401]>
 ```
 
 ### Megaport API documentation
 
-[Login with user details](https://dev.megaport.com/#security-login-with-token)
+[Login with token](https://dev.megaport.com/#security-login-with-token)
