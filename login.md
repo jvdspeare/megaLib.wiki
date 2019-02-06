@@ -1,6 +1,6 @@
 ## login
 
-Use the login function to log in with user credentials and obtain a token.
+Use the login function to authenticate user credentials and obtain a token. A Token is required for virtually every call.
 
 ### Usage
 ```python
@@ -9,30 +9,46 @@ x = megalib.login(user, pasw, tfa, prod)
 ```
 
 ### Arguments
-```
-user = string | username
-pasw = string | password
-tfa = integer | two-factor authentication
-prod = boolean | environment | true = https://api.megaport.com, false = https://api-staging.megaport.com
-```
+**user** (required) ```string``` username
+
+**pasw** (required) ```string``` password
+
+**tfa**```integer``` two-factor authentication
+
+**prod** ```boolean``` environment, true = https://api.megaport.com, false = https://api-staging.megaport.com
 
 ### Response
-A successful login will return a tuple containing two objects. Object 0 contains all information created by the requests function. Object 1 contains the header which can be used for authenticating subsequent API calls. 
+A successful login will return a tuple containing three objects. Object 0 contains Object 1 contains all information created by the requests function. Object 2 contains the header which can be used for authenticating subsequent API calls.
+
+```x[0]``` ```integer``` HTTPS response status code
+
+```x[1]``` ```integer``` HTTPS response status code
+
+```x[2]``` ```string``` Header containing token
 
 ### Example
 ```python
 import megalib
-x = megalib.login('user@example.com', '''password''', 123456, False)
-print(x[0].status_code)
-print(x[1])
+x = megalib.login(input('username'), input('password'), input('tfa'), False)
+if x[0] == 200:
+    print(x[0], x[1], x[2])
+else:
+    print(x[0], x[1])
 ```
 
-Output
+**Output**
 
+Success
 ```python
-200
-{'X-Auth-Token': 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx', 'Content-Type': 'application/json'}
+200 <Response [200]> {'X-Auth-Token': 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx', 'Content-Type': 'application/json'}
 ```
+
+Error
+```python
+401 <Response [401]>
+```
+
+
 
 ### Megaport API documentation
 
