@@ -18,7 +18,7 @@ x = megalib.login(user, pasw, tfa, prod)
 **prod** ```boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
 
 ### Response
-A successful login will return a tuple containing three objects. Object 0 contains Object 1 contains all information created by the requests function. Object 2 contains the header which can be used for authenticating subsequent API calls.
+A successful login will return a tuple containing three objects. Object 0 contains the HTTP response status code. Object 1 contains all information created by the requests function. Object 2 contains the header which can be used for authenticating subsequent API calls.
 
 ```x[0]``` ```integer``` HTTPS response status code
 
