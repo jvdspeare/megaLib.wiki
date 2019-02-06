@@ -18,8 +18,7 @@ A successful login will return a tuple containing two objects. Object 0 contains
 
 ```x[0]``` ```integer``` HTTPS response status code
 
-```x[1]``` ```integer``` HTTPS response status code
-
+```x[1]``` ```integer``` Response
 ### Example
 [source](https://github.com/jvdspeare/megaLib/blob/master/examples/login_token.py)
 ```python
