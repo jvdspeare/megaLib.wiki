@@ -22,9 +22,9 @@ A successful login will return a tuple containing three objects. Object 0 contai
 
 ```x[0]``` ```integer``` HTTPS response status code
 
-```x[1]``` ```integer``` HTTPS response status code
+```x[1]``` ```integer``` Response
 
-```x[2]``` ```string``` Header containing token
+```x[2]``` ```string``` Header containing the Token
 
 ### Example
 [source](https://github.com/jvdspeare/megaLib/blob/master/examples/login.py)
