@@ -18,6 +18,8 @@ x = megalib.port(header, loc_id, name, speed, market, term, validate, prod)
 
 **term** ```integer``` Contract Term in Months (1, 12, 24, 36)
 
+**validate** ```boolean``` True = Validate, False = Order
+
 **prod** ```boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
 
 ### Response
