@@ -28,7 +28,7 @@ A successful login will return a tuple containing two objects. Object 0 contains
 [source](https://github.com/jvdspeare/megaLib/blob/master/examples/change_pasw.py)
 ```python
 import megalib
-y = megalib.login_token(input('username'), input('password'))
+y = megalib.login(input('username'), input('password'))
 if y[0] == 200:
     x = megalib.change_pasw(y[2], input('old password'), input('new password'))
 else:
