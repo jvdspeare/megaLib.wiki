@@ -21,7 +21,7 @@ x = megalib.port(header, loc_id, name, speed, market, term, validate, prod)
 **prod** ```boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
 
 ### Response
-A successful login will return a tuple containing three objects. Object 0 contains the HTTP response status code. Object 1 contains all information created by the requests function. If the validation argument is set to True, object 2 contains the monthly rate. If the validation argument is set to False (default), object 2 contains the technicalServiceUid (Uid - required for VXC orders and some other functions).
+A successful call will return a tuple containing three objects. Object 0 contains the HTTP response status code. Object 1 contains all information created by the requests function. If the validation argument is set to True, object 2 contains the monthly rate. If the validation argument is set to False (default), object 2 contains the technicalServiceUid (Uid - required for VXC orders and some other functions).
 
 ```x[0]``` ```integer``` HTTPS response status code
 
