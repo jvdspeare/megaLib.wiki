@@ -22,7 +22,7 @@ A successful login will return a tuple containing two objects. Object 0 contains
 ```x[1]``` ```integer``` Response
 
 ### Example
-[source](https://github.com/jvdspeare/megaLib/blob/master/examples/locations.py)
+[source](https://github.com/jvdspeare/megaLib/blob/master/examples/ix_locations.py)
 ```python
 import megalib
 y = megalib.login(input('username'), input('password'))
