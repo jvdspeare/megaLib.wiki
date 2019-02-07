@@ -18,7 +18,7 @@ x = megalib.change_pasw(header, old_pasw, new_pasw, prod)
 **prod** ```boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
 
 ### Response
-A successful login will return a tuple containing two objects. Object 0 contains the HTTP response status code. Object 1 contains all information created by the requests function.
+A successful call will return a tuple containing two objects. Object 0 contains the HTTP response status code. Object 1 contains all information created by the requests function.
 
 ```x[0]``` ```integer``` HTTPS response status code
 
