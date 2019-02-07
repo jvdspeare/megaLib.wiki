@@ -1,0 +1,48 @@
+## locations
+Returns a list of Megaport enabled Data Centre locations with details about each.
+
+### Usage
+```python
+import megalib
+x = megalib.locations(header, prod)
+```
+
+### Arguments
+**header** (required) ```string``` Header
+
+**prod** ```boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
+
+### Response
+A successful login will return a tuple containing two objects. Object 0 contains the HTTP response status code. Object 1 contains all information created by the requests function.
+
+```x[0]``` ```integer``` HTTPS response status code
+
+```x[1]``` ```integer``` Response
+
+### Example
+[source](https://github.com/jvdspeare/megaLib/blob/master/examples/locations.py)
+```python
+import megalib
+y = megalib.login(input('username'), input('password'))
+if y[0] == 200:
+    x = megalib.locations(y[2])
+    print(x[1].json())
+else:
+    print('failed login')
+```
+
+**Output**
+
+Success
+```python
+{'message': 'List all public locations', 'terms': 'This data is subject to the Acceptable Use Policy https://www.megaport.com/legal/acceptable-use-policy', 'data': ...
+```
+
+Error
+```python
+failed login
+```
+
+### Megaport API documentation
+
+[Locations](https://dev.megaport.com/#lists-used-for-ordering-locations)
