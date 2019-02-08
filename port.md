@@ -53,7 +53,7 @@ else:
 Success
 ```python
 monthly cost 400.0
-Uidxxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+Uid xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 ```
 
 Error
