@@ -27,7 +27,7 @@ A successful call will return a tuple containing two objects. Object 0 contains 
 import megalib
 x = megalib.login(input('username'), input('password'))
 
-if x[2] == 200:
+if x[0] == 200:
     y = megalib.service_key_lookup(x[2], 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx')
     print(y[1].json())
 else:
