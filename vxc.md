@@ -10,9 +10,9 @@ x = megalib.vxc(header, uid, b_uid, name, speed, vlan, b_vlan, validate, prod)
 ### Arguments
 **header** (required) ```string``` Header
 
-**uid** (required) ```string``` Location ID
+**uid** (required) ```string``` Service UID
 
-**b_uid** (required) ```string``` B End Location ID
+**b_uid** (required) ```string``` B End Service UID
 
 **name** (required) ```string``` Service Name
 
