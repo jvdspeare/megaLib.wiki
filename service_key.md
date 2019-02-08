@@ -63,4 +63,4 @@ failed login
 
 ### Megaport API documentation
 
-[Service Keys](https://dev.megaport.com/#standard-api-orders-service-keys-get)
+[Generate Service Key](https://dev.megaport.com/#standard-api-orders-service-keys-post)
