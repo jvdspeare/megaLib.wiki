@@ -37,16 +37,32 @@ A successful call will return a tuple containing eight objects. Object 0 contain
 [source](https://github.com/jvdspeare/megaLib/blob/master/examples/azure_lookup.py)
 ```python
 import megalib
+
+l = megalib.login(input('username'), input('password'))
+
+if l[0] == 200:
+    a = megalib.azure_lookup(l[2], input('azure expressroute key'))
+
+    if a[0] == 200:
+        print('key is valid')
+    else:
+        print('key is invalid')
+
+else:
+    print('failed login')
 ```
 
 **Output**
 
 Success
 ```python
+key is valid
 ```
 
 Error
 ```python
+key is invalid
+failed login
 ```
 
 ### Megaport API documentation
