@@ -1,5 +1,4 @@
 ## change_pasw
-
 Changes a users password.
 
 ### Usage
@@ -9,46 +8,47 @@ x = megalib.change_pasw(header, old_pasw, new_pasw, prod)
 ```
 
 ### Arguments
-**header** (required) ```string``` Header
+**header** (required) ```String``` Header
 
-**old_pasw** (required) ```string``` Old Password
+**old_pasw** (required) ```String``` Old Password
 
-**new_pasw** (required) ```string``` New Password
+**new_pasw** (required) ```String``` New Password
 
-**prod** ```boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
+**prod** ```Boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
 
 ### Response
-A successful call will return a tuple containing two objects. Object 0 contains the HTTP response status code. Object 1 contains all information created by the requests function.
+```x.status_code``` ```Integer``` HTTPS Response Status Code
 
-```x[0]``` ```integer``` HTTPS response status code
-
-```x[1]``` ```integer``` Response
+```x.json``` ```String``` Response
 
 ### Example
 [source](https://github.com/jvdspeare/megaLib/blob/master/examples/change_pasw.py)
 ```python
+# Import megalib
 import megalib
-y = megalib.login(input('username'), input('password'))
-if y[0] == 200:
-    x = megalib.change_pasw(y[2], input('old password'), input('new password'))
+
+# Authenticate user credentials using the megalib.login function
+auth = megalib.login(input('username: '), input('password: '), input('tfa (leave black if not enabled): '), prod=True)
+
+# Check if logging was successful by observing the HTTP Status Code
+if auth.status_code == 200:
+    print('login successful')
+
+    # Change user password using the megalib.change_pasw function
+    passw = megalib.change_pasw(auth.header, 'old password: ', 'new password: ', prod=True)
+
+    # Check if password change was successful by observing the HTTP Status Code
+    if passw.status_code == 200:
+        print('password changed')
+
+    # Advise user if password change failed
+    else:
+        print('password change failed')
+
+# Advise user if login failed
 else:
-    print('failed login')
+    print('login failed')
 ```
-
-**Output**
-
-Success
-```python
-200 <Response [200]>
-```
-
-Error
-```python
-400 <Response [400]>
-```
-
-
 
 ### Megaport API documentation
-
 [Change password](https://dev.megaport.com/#security-change-password)
