@@ -17,11 +17,11 @@ x = megalib.login(user, pasw, tfa, prod)
 **prod** ```Boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
 
 ### Response
-```x.status_code``` ```integer``` HTTPS Response Status Code
+```x.status_code``` ```Integer``` HTTPS Response Status Code
 
-```x.json``` ```integer``` Response
+```x.json``` ```String``` Response
 
-```x.header``` ```string``` Header containing the Token
+```x.header``` ```String``` Header containing the Token
 
 ### Example
 [source](https://github.com/jvdspeare/megaLib/blob/master/examples/login.py)
