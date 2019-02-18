@@ -1,5 +1,4 @@
 ## login
-
 Use the login function to authenticate user credentials and obtain a token. A Token is required for virtually every call.
 
 ### Usage
@@ -9,47 +8,40 @@ x = megalib.login(user, pasw, tfa, prod)
 ```
 
 ### Arguments
-**user** (required) ```string``` Username
+**user** (required) ```String``` Username
 
-**pasw** (required) ```string``` Password
+**pasw** (required) ```String``` Password
 
-**tfa**```integer``` Two-Factor Authentication
+**tfa**```Integer``` Two-Factor Authentication
 
-**prod** ```boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
+**prod** ```Boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
 
 ### Response
-A successful login will return a tuple containing three objects. Object 0 contains the HTTP response status code. Object 1 contains all information created by the requests function. Object 2 contains the header which can be used for authenticating subsequent API calls.
+```x.status_code``` ```integer``` HTTPS Response Status Code
 
-```x[0]``` ```integer``` HTTPS response status code
+```x.json``` ```integer``` Response
 
-```x[1]``` ```integer``` Response
-
-```x[2]``` ```string``` Header containing the Token
+```x.header``` ```string``` Header containing the Token
 
 ### Example
 [source](https://github.com/jvdspeare/megaLib/blob/master/examples/login.py)
 ```python
+# Import megalib
 import megalib
-x = megalib.login(input('username'), input('password'), input('tfa'), False)
-if x[0] == 200:
-    print(x[0], x[1], x[2])
+
+# Authenticate user credentials using the megalib.login function
+auth = megalib.login(input('username: '), input('password: '), input('tfa (leave black if not enabled): '), prod=False)
+
+# Check if logging was successful by observing the HTTP Status Code
+if auth.status_code == 200:
+    print('login successful')
+
+    # Print HTTP Status Code, Response Body & Header
+    print(str(auth.status_code), '\n' + str(auth.json) + '\n' + str(auth.header))
+
 else:
-    print(x[0], x[1])
+    print('login failed')
 ```
-
-**Output**
-
-Success
-```python
-200 <Response [200]> {'X-Auth-Token': 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx', 'Content-Type': 'application/json'}
-```
-
-Error
-```python
-401 <Response [401]>
-```
-
-
 
 ### Megaport API documentation
 
