@@ -1,5 +1,4 @@
 ## logout
-
 Logout using an existing Token.
 
 ### Usage
@@ -9,37 +8,32 @@ x = megalib.logout(token, prod)
 ```
 
 ### Arguments
-**token** (required) ```string``` Token
+**token** (required) ```String``` Token
 
-**prod** ```boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
+**prod** ```Boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
 
 ### Response
-A successful logout will return a tuple containing two objects. Object 0 contains the HTTP response status code. Object 1 contains all information created by the requests function.
+```x.status_code``` ```Integer``` HTTPS Response Status Code
 
-```x[0]``` ```integer``` HTTPS response status code
-
-```x[1]``` ```integer``` Response
+```x.json``` ```String``` Response
 
 ### Example
 [source](https://github.com/jvdspeare/megaLib/blob/master/examples/logout.py)
 ```python
+# Import megalib
 import megalib
-x = megalib.logout(input('token'), False)
-print(x[0], x[1])
-```
 
-**Output**
+# logout an existing token using the megalib.logout function
+auth = megalib.logout(input('token: '), prod=False)
 
-Success
-```python
-200 <Response [200]>
-```
+# Check if logout was successful by observing the HTTP Status Code
+if auth.status_code == 200:
+    print('logout successful')
 
-Error
-```python
-405 <Response [405]>
+# Advise user if logout failed
+else:
+    print('logout failed')
 ```
 
 ### Megaport API documentation
-
 [Logout](https://dev.megaport.com/#security-logout)
