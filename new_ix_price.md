@@ -28,7 +28,7 @@ x = megalib.new_ix_price(header, ix_name, loc_id, speed, prod)
 ```x.monthly_rate``` ```Integer``` Monthly Cost
 
 ### Example
-[source](https://github.com/jvdspeare/megaLib/blob/master/examples/new_vxc_price.py)
+[source](https://github.com/jvdspeare/megaLib/blob/master/examples/new_ix_price.py)
 ```python
 # Import megalib
 import megalib
