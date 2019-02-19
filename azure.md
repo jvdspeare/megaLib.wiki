@@ -1,5 +1,5 @@
 ## azure
-Place or validate an order for a VXC service to Amazon Web Services (AWS).
+Place or validate an order for a VXC service to Microsoft Azure.
 
 ### Usage
 ```python
@@ -8,38 +8,40 @@ x = megalib.azure(header, uid, b_uid, name, speed, b_vlan, azure_key, private, m
 ```
 
 ### Arguments
-**header** (required) ```string``` Header
+**header** (required) ```String``` Header
 
-**uid** (required) ```string``` Service UID
+**uid** (required) ```String``` Service UID
 
-**b_uid** (required) ```string``` B End Service UID (Target Azure Megaport)
+**b_uid** (required) ```String``` B End Service UID (Target Azure Megaport)
 
-**name** (required) ```string``` Service Name
+**name** (required) ```String``` Service Name
 
-**speed** (required) ```integer``` Rate Limit
+**speed** (required) ```Integer``` Rate Limit
 
-**b_vlan** (required) ```integer``` B End VLAN ID
+**b_vlan** (required) ```Integer``` B End VLAN ID
 
-**azure_key** (required) ```string``` Azure Express Route Key
+**azure_key** (required) ```String``` Azure Express Route Key
 
-**private** ```boolean``` True = Private Peering Enabled, False = Private Peering Disabled
+**private** ```Boolean``` True = Private Peering Enabled, False = Private Peering Disabled
 
-**microsoft** ```boolean``` True = Microsoft Peering Enabled, False = Microsoft Peering Disabled
+**microsoft** ```Boolean``` True = Microsoft Peering Enabled, False = Microsoft Peering Disabled
 
-**vlan** ```integer``` VLAN (Virtual Local Area Network) ID
+**vlan** ```Integer``` VLAN (Virtual Local Area Network) ID
 
-**validate** ```boolean``` True = Validate, False = Order
+**validate** ```Boolean``` True = Validate, False = Order
 
-**prod** ```boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
+**prod** ```Boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
 
 ### Response
-A successful call will return a tuple containing three objects. Object 0 contains the HTTP response status code. Object 1 contains all the information created by the requests function. If the validation argument is set to True, object 2 contains the monthly rate. If the validation argument is set to False (default), object 2 contains the vxcJTechnicalServiceUid.
+```x.status_code``` ```Integer``` HTTPS Response Status Code
 
-```x[0]``` ```integer``` HTTPS response status code
+```x.json``` ```Integer``` Response
 
-```x[1]``` ```integer``` Response
+```x.currency``` ```String``` Currency
 
-```x[2]``` ```string``` or ```integer``` vxcJTechnicalServiceUid or Monthly rate
+```x.monthly_rate``` ```Integer``` Monthly Cost
+
+```x.uid``` ```String``` vxcJTechnicalServiceUid
 
 ### Example
 [source](https://github.com/jvdspeare/megaLib/blob/master/examples/azure.py)
@@ -76,24 +78,7 @@ else:
     print('failed login')
 ```
 
-**Output**
-
-Success
-```python
-megaport deployed successfully
-vxc deployed successfully
-```
-
-Error
-```python
-failed login
-failed azure expressroute key lookup
-failed to deploy megaport
-error, here is what megaport says...
-```
-
 ### Megaport API documentation
-
 [Validate VXC Order to Azure](https://dev.megaport.com/#cloud-partner-api-orders-validate-vxc-to-cloud-partner)
 
 [Buy VXC to Azure](https://dev.megaport.com/#cloud-partner-api-orders-azure-step-2-buy)
