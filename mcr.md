@@ -48,7 +48,7 @@ auth = megalib.login(input('username: '), input('password: '), input('tfa (leave
 if auth.status_code == 200:
     print('login successful')
 
-    # Order mcr using the megalib.port function
+    # Order mcr using the megalib.mcr function
     mcr = megalib.mcr(auth.header, input('location id: '), input('service name: '), input('speed: '),
                       input('market: '), input('asn: '), input('contract term: '), validate=False, prod=True)
 
