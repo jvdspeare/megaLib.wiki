@@ -57,4 +57,4 @@ else:
 ```
 
 ### Megaport API documentation
-[Login with user details](https://dev.megaport.com/#security-login-with-user-details)
+[New Port Price](https://dev.megaport.com/#price-new-port-price)
