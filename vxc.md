@@ -8,27 +8,25 @@ x = megalib.vxc(header, uid, b_uid, name, speed, vlan, b_vlan, validate, prod)
 ```
 
 ### Arguments
-**header** (required) ```string``` Header
+**header** (required) ```String``` Header
 
-**uid** (required) ```string``` Service UID
+**uid** (required) ```String``` Service UID
 
-**b_uid** (required) ```string``` B End Service UID
+**b_uid** (required) ```String``` B End Service UID
 
-**name** (required) ```string``` Service Name
+**name** (required) ```String``` Service Name
 
-**speed** (required) ```integer``` Rate Limit
+**speed** (required) ```Integer``` Rate Limit
 
-**vlan** ```integer``` VLAN (Virtual Local Area Network)
+**vlan** ```Integer``` VLAN (Virtual Local Area Network)
 
-**b_vlan** ```integer``` B End VLAN (Virtual Local Area Network)
+**b_vlan** ```Integer``` B End VLAN (Virtual Local Area Network)
 
-**validate** ```boolean``` True = Validate, False = Order
+**validate** ```Boolean``` True = Validate, False = Order
 
-**prod** ```boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
+**prod** ```Boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
 
 ### Response
-A successful call will return a tuple containing three objects. Object 0 contains the HTTP response status code. Object 1 contains all information created by the requests function. If the validation argument is set to True, object 2 contains the monthly rate. If the validation argument is set to False (default), object 2 contains the vxcJTechnicalServiceUid.
-
 ```x[0]``` ```integer``` HTTPS response status code
 
 ```x[1]``` ```integer``` Response
@@ -38,47 +36,34 @@ A successful call will return a tuple containing three objects. Object 0 contain
 ### Example
 [source](https://github.com/jvdspeare/megaLib/blob/master/examples/vxc.py)
 ```python
+# Import megalib
 import megalib
-a = list()
 
-l = megalib.login(input('username'), input('password'))
+# Authenticate user credentials using the megalib.login function
+auth = megalib.login(input('username: '), input('password: '), input('tfa (leave black if not enabled): '), prod=False)
 
-if l[0] == 200:
+# Check if logging was successful by observing the HTTP Status Code
+if auth.status_code == 200:
+    print('login successful')
 
-    for x in (44, 144):
-        y = megalib.port(l[2], x, 'megaport ' + str(x), 1000, 'AU')
-        if y[0] == 200:
-            a.append(y[2])
-            print('megaport ' +str(x) + ' deployed successfully')
-        else:
-            quit(print('failed to deploy megaport ' + str(x)))
-    
-    v = megalib.vxc(l[2], a[0], a[1], 'vxc', 1000)
-    if v[0] == 200:
-        print('vxc deployed successfully')
-        
+    # Order vxc using the megalib.vxc function
+    vxc = megalib.vxc(auth.header, input('a end port uid: '), input('b end port uid: '), input('name: '), 
+                      input('speed: '), input('a end vlan: '), input('b end vlan'), validate=False, prod=True)
+
+    # Advise user if vxc order was successful
+    if vxc.status_code == 200:
+        print('vxc ordered successfully')
+
+    # Advise user if vxc order failed
+    else:
+        print('vxc order failed')
+
+# Advise user if login failed
 else:
-    print('failed login')
-```
-
-**Output**
-
-Success
-```python
-megaport 44 deployed successfully
-megaport 144 deployed successfully
-vxc deployed successfully
-```
-
-Error
-```python
-failed login
-failed to deploy megaport 44
-failed to deploy megaport 144
+    print('login failed')
 ```
 
 ### Megaport API documentation
-
 [Validate VXC Order](https://dev.megaport.com/#standard-api-orders-validate-vxc-order)
 
 [Buy VXC](https://dev.megaport.com/#standard-api-orders-buy-vxc)
