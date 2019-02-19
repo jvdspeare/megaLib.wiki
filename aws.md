@@ -8,39 +8,37 @@ x = megalib.aws(header, uid, b_uid, name, speed, asn, account_num, vlan, peering
 ```
 
 ### Arguments
-**header** (required) ```string``` Header
+**header** (required) ```String``` Header
 
-**uid** (required) ```string``` Service UID
+**uid** (required) ```String``` Service UID
 
-**b_uid** (required) ```string``` B End Service UID (target AWS Megaport)
+**b_uid** (required) ```String``` B End Service UID (target AWS Megaport)
 
-**name** (required) ```string``` Service Name
+**name** (required) ```String``` Service Name
 
-**speed** (required) ```integer``` Rate Limit
+**speed** (required) ```Integer``` Rate Limit
 
-**asn** (required) ```integer``` ASN (Autonomous System Number)
+**asn** (required) ```Integer``` ASN (Autonomous System Number)
 
-**account_num** (required) ```string``` Target AWS Account Number
+**account_num** (required) ```String``` Target AWS Account Number
 
-**vlan** ```integer``` VLAN (Virtual Local Area Network)
+**vlan** ```Integer``` VLAN (Virtual Local Area Network)
 
-**peering_type** ```string``` AWS Peering Type (Private or Public)
+**peering_type** ```String``` AWS Peering Type (Private or Public)
 
-**auth_key** ```string``` BGP MD5 Authentication Key
+**auth_key** ```String``` BGP MD5 Authentication Key
 
-**cidr** ```string``` Advertised Prefixes
+**cidr** ```String``` Advertised Prefixes
 
-**cust_ip** ```string``` Customer BGP Peer IP Address
+**cust_ip** ```String``` Customer BGP Peer IP Address
 
-**aws_ip** ```string``` AWS BGP Peer IP Address
+**aws_ip** ```String``` AWS BGP Peer IP Address
 
-**validate** ```boolean``` True = Validate, False = Order
+**validate** ```Boolean``` True = Validate, False = Order
 
-**prod** ```boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
+**prod** ```Boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
 
 ### Response
-A successful call will return a tuple containing three objects. Object 0 contains the HTTP response status code. Object 1 contains all information created by the requests function. If the validation argument is set to True, object 2 contains the monthly rate. If the validation argument is set to False (default), object 2 contains the vxcJTechnicalServiceUid.
-
 ```x[0]``` ```integer``` HTTPS response status code
 
 ```x[1]``` ```integer``` Response
@@ -50,48 +48,36 @@ A successful call will return a tuple containing three objects. Object 0 contain
 ### Example
 [source](https://github.com/jvdspeare/megaLib/blob/master/examples/aws.py)
 ```python
+# Import megalib
 import megalib
-a = list()
 
-l = megalib.login(input('username'), input('password'))
+# Authenticate user credentials using the megalib.login function
+auth = megalib.login(input('username: '), input('password: '), input('tfa (leave black if not enabled): '), prod=False)
 
-if l[0] == 200:
+# Check if logging was successful by observing the HTTP Status Code
+if auth.status_code == 200:
+    print('login successful')
 
-    y = megalib.port(l[2], 44, 'megaport', 1000, 'AU')
+    # Order VXC to AWS using the megalib.aws function
+    aws = megalib.aws(auth.header, input('uid: '), input('aws target uid: '), input('name: '), input('speed: '), 
+                       input('asn: '), input('aws account number: '), input('vlan: '), input('peering type: '), 
+                       input('bgp md5 auth key: '), input('advertised routes: '), input('bgp peering ip address: '),
+                       input('aws bgp peering ip address'), validate=False, prod=True)
 
-    if y[0] == 200:
-        print('megaport deployed successfully')
-        v = megalib.aws(l[2], y[2], 'df37ac05-0c21-4292-9729-695f5ea4645d', 'aws vxc', 1000, 123456, '684021030471')
+    # Advise user if order was successful
+    if aws.status_code == 200:
+        print('aws vxc ordered successfully')
 
-        if v[0] == 200:
-            print('vxc deployed successfully')
-        else:
-            print('error, here is what megaport says...' + v[1], v[1].json())
-
+    # Advise user if order failed
     else:
-        print('failed to deploy megaport')
+        print('aws vxc order failed')
 
+# Advise user if login failed
 else:
-    print('failed login')
-```
-
-**Output**
-
-Success
-```python
-megaport deployed successfully
-vxc deployed successfully
-```
-
-Error
-```python
-failed login
-failed to deploy megaport
-error, here is what megaport says...
+    print('login failed')
 ```
 
 ### Megaport API documentation
-
 [Validate VXC Order to AWS](https://dev.megaport.com/#cloud-partner-api-orders-validate-vxc-to-cloud-partner)
 
 [Buy VXC to AWS](https://dev.megaport.com/#cloud-partner-api-orders-aws-buy)
