@@ -8,59 +8,63 @@ x = megalib.service_key(header, uid, desc, vlan, single_use, max_speed, pre_appr
 ```
 
 ### Arguments
-**header** (required) ```string``` Header
+**header** (required) ```String``` Header
 
-**uid** (required) ```string``` Service UID
+**uid** (required) ```String``` Service UID
 
-**desc** (required) ```string``` Description
+**desc** (required) ```String``` Description
 
-**vlan** ```integer``` VLAN (Virtual Local Area Network) ID
+**vlan** ```Integer``` VLAN (Virtual Local Area Network) ID
 
-**single_use** ```string``` (functions as a boolean) ```'true'``` or ```'false'``` are the only valid values
+**single_use** ```String``` (functions as a boolean) ```'true'``` or ```'false'``` are the only valid values
 
-**max_speed** ```integer``` Max Speed in Mbps
+**max_speed** ```Integer``` Max Speed in Mbps
 
-**pre_approved** ```string``` (functions as a boolean) ```'true'``` or ```'false'``` are the only valid values
+**pre_approved** ```String``` (functions as a boolean) ```'true'``` or ```'false'``` are the only valid values
 
-**active** ```string``` (functions as a boolean) ```'true'``` or ```'false'``` are the only valid values
+**active** ```String``` (functions as a boolean) ```'true'``` or ```'false'``` are the only valid values
 
-**s_time** ```integer``` Time at which the key becomes valid (in epoch time)
+**s_time** ```Integer``` Time at which the key becomes valid (in epoch time)
 
-**e_time** ```integer``` Time at which the key becomes invalid (in epoch time)
+**e_time** ```Integer``` Time at which the key becomes invalid (in epoch time)
 
-**prod** ```boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
+**prod** ```Boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
 
 ### Response
-A successful call will return a tuple containing two objects. Object 0 contains the HTTP response status code. Object 1 contains all the information returned by the requests function.
+```x.status_code``` ```Integer``` HTTPS Response Status Code
 
-```x[0]``` ```integer``` HTTPS response status code
-
-```x[1]``` ```integer``` Response
+```x.json``` ```String``` Response
 
 ### Example
 [source](https://github.com/jvdspeare/megaLib/blob/master/examples/service_key.py)
 ```python
+# Import megalib
 import megalib
-x = megalib.login(input('username'), input('password'))
 
-if x[0] == 200:
-    y = megalib.service_key(x[2], 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx', 'test service key')
-    print(y[1].json())
+# Authenticate user credentials using the megalib.login function
+auth = megalib.login(input('username: '), input('password: '), input('tfa (leave black if not enabled): '), prod=True)
+
+# Check if logging was successful by observing the HTTP Status Code
+if auth.status_code == 200:
+    print('login successful')
+
+    # Create a service keys for a particular port using the megalib.service_key
+    key = megalib.service_key(auth.header, input('port uid: '), input('description: '), input('vlan: '),
+                              input('single use: '), input('max speed: '), input('pre-approved: '), input('active: '),
+                              input('start time: '), input('end time: '), prod=True)
+
+    # Advise user if call successful
+    if key.status_code == 200:
+        print('key created successfully')
+
+    # Advise user if call failed
+    else:
+        print('failed to create service key')
+
+# Advise user if login failed
 else:
-    print('failed login')
-```
-
-**Output**
-
-Success
-```python
-```
-
-Error
-```python
-failed login
+    print('login failed')
 ```
 
 ### Megaport API documentation
-
 [Generate Service Key](https://dev.megaport.com/#standard-api-orders-service-keys-post)
