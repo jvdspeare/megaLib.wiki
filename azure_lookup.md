@@ -8,63 +8,57 @@ x = megalib.azure_lookup(header, azure_key, prod)
 ```
 
 ### Arguments
-**header** (required) ```string``` Header
+**header** (required) ```String``` Header
 
-**azure_key** (required) ```string``` Azure Express Route Key
+**azure_key** (required) ```String``` Azure Express Route Key
 
-**prod** ```boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
+**prod** ```Boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
 
 ### Response
-A successful call will return a tuple containing eight objects. Object 0 contains the HTTP response status code. Object 1 contains all the information returned by the requests function. Object 2 is the maximum bandwidth of the connection configured on the Azure side. Objects 3 and 5 indicate if a particular target is already in use for the primary and secondary targets respectively. Object 4 and 6 contain the Uid for the primary and secondary targets respectively. Object 7 is the B End VLAN required to place an order.
+```x.status_code``` ```Integer``` HTTPS response status code
 
-```x.status_code``` ```integer``` HTTPS response status code
+```x.response``` ```Integer``` Response
 
-```x.response``` ```integer``` Response
+```x.max_speed``` ```Integer``` Maximum Bandwidth
 
-```x.max_speed``` ```integer``` Maximum Bandwidth
+```x.primary_target``` ```String``` or ```Integer``` Primary Target: In Use Indicator - ```null``` or A End VLAN ID
 
-```x.primary_target``` ```string``` or ```integer``` Primary Target: In Use Indicator - ```null``` or A End VLAN ID
+```x.primary_uid``` ```String``` Uid of the Primary Target
 
-```x.primary_uid``` ```string``` Uid of the Primary Target
+```x.secondary_target``` ```String``` or ```Integer``` Secondary Target: In Use Indicator - ```null``` or A End VLAN ID
 
-```x.secondary_target``` ```string``` or ```integer``` Secondary Target: In Use Indicator - ```null``` or A End VLAN ID
+```x.secondary_uid``` ```String``` Uid of the Secondary Target
 
-```x.secondary_uid``` ```string``` Uid of the Secondary Target
-
-```x.b_end_vlan``` ```integer``` B End VLAN ID
+```x.b_end_vlan``` ```Integer``` B End VLAN ID
 
 ### Example
 [source](https://github.com/jvdspeare/megaLib/blob/master/examples/azure_lookup.py)
 ```python
+# Import megalib
 import megalib
 
-l = megalib.login(input('username'), input('password'))
+# Authenticate user credentials using the megalib.login function
+auth = megalib.login(input('username: '), input('password: '), input('tfa (leave black if not enabled): '), prod=True)
 
-if l[0] == 200:
-    a = megalib.azure_lookup(l[2], input('azure expressroute key'))
+# Check if logging was successful by observing the HTTP Status Code
+if auth.status_code == 200:
+    print('login successful')
 
-    if a[0] == 200:
-        print('key is valid')
+    # lookup azure service key using the megalib.azure_lookup
+    key = megalib.azure_lookup(auth.header, input('azure expressroute key: '), prod=True)
+
+    # Print response if call successful
+    if key.status_code == 200:
+        print(key.json)
+
+    # Advise user if lookup failed
     else:
-        print('key is invalid')
+        print('azure expressroute key lookup failed')
 
+# Advise user if login failed
 else:
-    print('failed login')
-```
-
-**Output**
-
-Success
-```python
-key is valid
-```
-
-Error
-```python
-key is invalid
-failed login
+    print('login failed')
 ```
 
 ### Megaport API documentation
-
 [Azure Lookup](https://dev.megaport.com/#cloud-partner-api-orders-azure-step-1-lookup)
