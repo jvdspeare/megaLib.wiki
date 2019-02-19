@@ -1,20 +1,20 @@
 ## mcr
-Place or validate an order for a MCR (Megaport Cloud Router).
+Place or validate an order for an MCR (Megaport Cloud Router).
 
 ### Usage
 ```python
 import megalib
-x = megalib.port(header, loc_id, name, speed, market, asn, term, validate, prod)
+x = megalib.mcr(header, loc_id, name, speed, market, asn, term, validate, prod)
 ```
 
 ### Arguments
-**header** (required) ```string``` Header
+**header** (required) ```String``` Header
 
-**loc_id** (required) ```integer``` Location ID
+**loc_id** (required) ```Integer``` Location ID
 
-**name** (required) ```string``` Service Name
+**name** (required) ```String``` Service Name
 
-**market** (required) ```string``` Billing Market
+**market** (required) ```String``` Billing Market
 
 **asn** ```integer``` ASN (Autonomous System Number)
 
@@ -25,47 +25,47 @@ x = megalib.port(header, loc_id, name, speed, market, asn, term, validate, prod)
 **prod** ```boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
 
 ### Response
-A successful call will return a tuple containing three objects. Object 0 contains the HTTP response status code. Object 1 contains all information created by the requests function. If the validation argument is set to True, object 2 contains the monthly rate. If the validation argument is set to False (default), object 2 contains the technicalServiceUid (Uid - required for VXC orders and some other functions).
+```x.status_code``` ```Integer``` HTTPS Response Status Code
 
-```x[0]``` ```integer``` HTTPS response status code
+```x.json``` ```Integer``` Response
 
-```x[1]``` ```integer``` Response
+```x.currency``` ```String``` Currency
 
-```x[2]``` ```string``` or ```integer``` technicalServiceUid or Monthly rate
+```x.monthly_rate``` ```Integer``` Monthly Cost
+
+```x.uid``` ```String``` TechnicalServiceUid
 
 ### Example
 [source](https://github.com/jvdspeare/megaLib/blob/master/examples/port.py)
 ```python
+# Import megalib
 import megalib
-y = megalib.login(input('username'), input('password'))
-if y[0] == 200:
-    x = megalib.port(y[2], 32, 'megaport name', 1000, 'AU', validate=True)
-    if x[0] == 200:
-        print('monthly cost ' + str(x[2]))
-        z = megalib.port(y[2], 32, 'megaport name', 1000, 'AU')
-        print('Uid' + z[2])
+
+# Authenticate user credentials using the megalib.login function
+auth = megalib.login(input('username: '), input('password: '), input('tfa (leave black if not enabled): '), prod=False)
+
+# Check if logging was successful by observing the HTTP Status Code
+if auth.status_code == 200:
+    print('login successful')
+
+    # Order port using the megalib.port function
+    mcr = megalib.mcr(auth.header, input('location id: '), input('service name: '), input('speed: '),
+                      input('market: '), input('asn: '), input('contract term: '), validate=False, prod=True)
+
+    # Advise user if mcr order was successful
+    if mcr.status_code == 200:
+        print('port ordered successfully')
+
+    # Advise user if mcr order failed
     else:
-        print('failed validation')
+        print('port order failed')
+
+# Advise user if login failed
 else:
-    print('failed login')
-```
-
-**Output**
-
-Success
-```python
-monthly cost 400.0
-Uidxxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-```
-
-Error
-```python
-failed validation
-failed login
+    print('login failed')
 ```
 
 ### Megaport API documentation
-
 [Validate MCR Order](https://dev.megaport.com/#standard-api-orders-validate-mcr-order)
 
 [Buy MCR](https://dev.megaport.com/#standard-api-orders-buy-mcr)
