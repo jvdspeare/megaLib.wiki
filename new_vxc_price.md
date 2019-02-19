@@ -14,7 +14,7 @@ x = megalib.new_vxc_price(header, loc_id, b_loc_id, speed, prod)
 
 **b_loc_id** (required) ```Integer``` B End Location ID
 
-**speed** (required) ```Integer``` Service Speed (100, 500, 1000, 2000, 3000, 4000 or 5000)
+**speed** (required) ```Integer``` Service Speed
 
 **prod** ```Boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
 
@@ -58,4 +58,4 @@ else:
 ```
 
 ### Megaport API documentation
-[New MCR Price](https://dev.megaport.com/#price-new-mcr-price)
+[New VXC Price](https://dev.megaport.com/#price-new-vxc-price)
