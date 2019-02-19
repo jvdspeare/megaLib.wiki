@@ -1,5 +1,5 @@
 ## ix
-Place or validate an order for an ix service.
+Place or validate an order for an IX service.
 
 ### Usage
 ```python
