@@ -54,11 +54,11 @@ if auth.status_code == 200:
 
     # Advise user if mcr order was successful
     if mcr.status_code == 200:
-        print('port ordered successfully')
+        print('ix ordered successfully')
 
     # Advise user if mcr order failed
     else:
-        print('port order failed')
+        print('ix order failed')
 
 # Advise user if login failed
 else:
