@@ -27,11 +27,15 @@ x = megalib.vxc(header, uid, b_uid, name, speed, vlan, b_vlan, validate, prod)
 **prod** ```Boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
 
 ### Response
-```x[0]``` ```integer``` HTTPS response status code
+```x.status_code``` ```Integer``` HTTPS Response Status Code
 
-```x[1]``` ```integer``` Response
+```x.json``` ```Integer``` Response
 
-```x[2]``` ```string``` or ```integer``` vxcJTechnicalServiceUid or Monthly rate
+```x.currency``` ```String``` Currency
+
+```x.monthly_rate``` ```Integer``` Monthly Cost
+
+```x.uid``` ```String``` vxcJTechnicalServiceUid
 
 ### Example
 [source](https://github.com/jvdspeare/megaLib/blob/master/examples/vxc.py)
