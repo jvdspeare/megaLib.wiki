@@ -29,11 +29,15 @@ x = megalib.ix(header, uid, name, ix_name, asn, mac, speed, vlan, validate, prod
 **prod** ```Boolean``` Environment, True = https://api.megaport.com, False = https://api-staging.megaport.com
 
 ### Response
-```x[0]``` ```integer``` HTTPS response status code
+```x.status_code``` ```Integer``` HTTPS Response Status Code
 
-```x[1]``` ```integer``` Response
+```x.json``` ```Integer``` Response
 
-```x[2]``` ```string``` or ```integer``` technicalServiceUid or Monthly rate
+```x.currency``` ```String``` Currency
+
+```x.monthly_rate``` ```Integer``` Monthly Cost
+
+```x.uid``` ```String``` TechnicalServiceUid
 
 ### Example
 [source](https://github.com/jvdspeare/megaLib/blob/master/examples/ix.py)
