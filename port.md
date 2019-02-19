@@ -14,6 +14,8 @@ x = megalib.port(header, loc_id, name, speed, market, term, validate, prod)
 
 **name** (required) ```String``` Service Name
 
+**speed** (required) ```Integer``` Service Speed
+
 **market** (required) ```String``` Billing Market
 
 **term** ```Integer``` Contract Term in Months (1, 12, 24, 36)
