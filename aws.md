@@ -4,7 +4,7 @@ Place or validate an order for a VXC service to Amazon Web Services (AWS).
 ### Usage
 ```python
 import megalib
-x = megalib.aws(header, uid, b_uid, name, speed, asn, account_num, vlan, peering_type, auth_key, cidr, cust_ip, aws_ip, validate, prod)
+x = megalib.aws(header, uid, b_uid, name, speed, aws_asn, account_num, asn='', mcr_connect=False, aws_auto='true', vlan='null', peering_type='private', auth_key='', cidr='', cust_ip='', aws_ip='', validate=False, prod=True)
 ```
 
 ### Arguments
@@ -18,9 +18,15 @@ x = megalib.aws(header, uid, b_uid, name, speed, asn, account_num, vlan, peering
 
 **speed** (required) ```Integer``` Rate Limit
 
-**asn** (required) ```Integer``` ASN (Autonomous System Number)
+**aws_asn** (required) ```Integer``` Amazon Web Services ASN (Autonomous System Number)
 
 **account_num** (required) ```String``` Target AWS Account Number
+
+**asn** ```Integer``` ASN (Autonomous System Number)
+
+**mcr_connect** ```Boolean``` Is the A End attached to a MCR? True or False
+
+**aws_auto** ```String``` Auto configuration of the MCR, 'true' or 'false'
 
 **vlan** ```Integer``` VLAN (Virtual Local Area Network)
 
